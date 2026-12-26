@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping List</title>
+</head>
+<body>
+
+<h2>Shopping List Application</h2>
+
+Item Name:
+<input type="text" id="item" placeholder="Enter item">
+
+Quantity:
+<input type="number" id="qty" placeholder="Enter quantity">
+
+<button onclick="addItem()">Add Item</button>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Sl. No.</th>
+            <th>Item Name</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="list"></tbody>
+</table>
+
+<script>
+let items = [];
+
+function addItem() {
+    let name = document.getElementById("item").value;
+    let qty = document.getElementById("qty").value;
+
+    if (name == "" || qty == "" || qty <= 0) {
+        alert("Enter item name and valid quantity");
+        return;
+    }
+
+    items.push({name: name, qty: qty});
+
+    document.getElementById("item").value = "";
+    document.getElementById("qty").value = "";
+
+    displayItems();
+}
+
+function displayItems() {
+    let table = document.getElementById("list");
+    table.innerHTML = "";
+
+    items.forEach((item, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td>
+                    <button onclick="editItem(${index})">Edit</button>
+                    <button onclick="deleteItem(${index})">Delete</button>
+                </td>
+            </tr>`;
+    });
+}
+
+function editItem(index) {
+    let name = prompt("Enter new item name:", items[index].name);
+    let qty = prompt("Enter new quantity:", items[index].qty);
+
+    if (name !== null && name.trim() !== "" &&
+        qty !== null && qty.trim() !== "" &&
+        Number(qty) > 0) {
+        items[index].name = name;
+        items[index].qty = qty;
+        displayItems();
+    } else {
+        alert("Enter a valid item name and quantity");
+    }
+}
+
+function deleteItem(index) {
+    items.splice(index, 1);
+    displayItems();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>QUIZZ</title></head>
+<body style="background-color: lightblue;text-align: center;">
+<h2>Simple Quiz</h2>
+<form style="background-color: rgb(71, 91, 108);text-align:left;">
+	1.what is the capital of India?<br>
+	<input type="radio" name="q1" value="Mumbai">Mumbai
+	<input type="radio" name="q1" value="Delhi">Delhi
+	<input type="radio" name="q1" value="Bangalore">Bangalore<br><br>
+	2.What is the language for webpages?<br>
+	<input type="radio" name="q2" value="HTML">HTML
+	<input type="radio" name="q2" value="Python">Python
+	<input type="radio" name="q2" value="c">c<br><br>
+	3.Which planet is known as the Red Planet<br>
+	<input type="radio" name="q3" value="Earth">Earth
+	<input type="radio" name="q3" value="Venus">Venus
+	<input type="radio" name="q3" value="Mars">Mars
+	<br><br>
+	<input type="button" value="submit" onclick="check()">
+</form>
+<h3 id="result"></h3>
+<script>
+	function check(){
+	let score=0;
+	if(document.querySelector('input[name="q1"]:checked')?.value=="Delhi")
+	score++;
+	if(document.querySelector('input[name="q2"]:checked')?.value=="HTML")
+	score++;
+	if(document.querySelector('input[name="q3"]:checked')?.value=="Mars")
+	score++;
+	document.getElementById("result").innerHTML=
+	"Score:" + score + "/3";
+}
+</script></body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html><html>
+<body>
+<h2>Even and Odd Numbers</h2>
+Enter numbers separated by commas:
+<input type="text" id="numbers">
+<button onclick="separate()">Submit</button>
+<button onclick="clearData()">Reset</button>
+<p id="result"></p>
+<script>
+function separate()
+{
+    let n = document.getElementById("numbers").value.split(",");
+    let even = [];
+    let evenSum = 0;
+    let odd = [];
+    for(let i = 0; i < n.length; i++)
+    {
+        let num = Number(n[i]);
+
+        if(num % 2 == 0)
+            even.push(num);
+        else
+            odd.push(num);
+    }
+    for(let i=0; i<even.length; i++)
+    {
+        evenSum= evenSum + even[i];
+    }
+    document.getElementById("result").innerHTML =
+        "Even Numbers: " + even.join(", ") +
+        "<br>Odd Numbers: " + odd.join(", ")  +
+        "<br>sum of even NUmbers:" + evenSum + "<br>"+ 
+         "Odd count:" +odd.length + "<br" +
+         "Even count:" + even.length  ;
+}
+function clearData()
+{
+
+    document.getElementById("result").innerHTML = "";
+}
+</script></body>
+</html>

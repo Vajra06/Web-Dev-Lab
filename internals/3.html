@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><title>Odd Even Numbers</title></head>
+<body><h2><center>Odd and Even Numbers</center></h2>
+<script>
+var n = parseInt(prompt("Enter number of elements"));
+var arr = [];
+var even=[];
+var odd=[];
+var evenSum = 0;
+var oddSum = 0;
+for(var i = 0; i < n; i++){
+    arr[i] = parseInt(prompt("Enter number"));
+}
+for(var i = 0; i < n; i++){
+    if(arr[i] % 2 == 0){
+        even.push(arr[i]);
+    }
+    else{
+        odd.push(arr[i]);
+    }
+}
+for(var i = 0; i < even.length; i++){
+    evenSum = evenSum + even[i];
+}
+for(var i = 0; i < odd.length; i++){
+    oddSum = oddSum + odd[i];
+}
+document.write("<div class='box'>");
+document.write("<h3>Results</h3>");
+document.write("<b>Even Numbers:</b> ");
+document.write(even.join(" "));
+document.write("<br><br><b>Odd Numbers:</b> ");
+document.write(odd.join(" "));
+document.write("<br><br><b>Sum of Even Numbers:</b> " + evenSum);
+document.write("<br><br><b>Sum of Odd Numbers:</b> " + oddSum);
+document.write("<br><br><b>Count of Even Numbers:</b> " + even.length);
+document.write("<br><br><b>Count of Odd Numbers:</b> " + odd.length);
+document.write("</div>");
+</script></body></html>

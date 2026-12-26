@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><body>
+<h2>Separate Positive and Negative Numbers</h2>
+Enter numbers:
+<input type="text" id="numbers">
+<button onclick="separate()">Submit</button>
+<p id="result"></p>
+<script>
+function separate()
+{
+    let n = document.getElementById("numbers").value.split(",");
+    let negative = [];
+    let positive = [];
+    for(let i = 0; i < n.length; i++)
+    {
+        let num = Number(n[i]);
+        if(num < 0)
+            negative.push(num);
+        else if(num > 0)
+            positive.push(num);
+    }
+    document.getElementById("result").innerHTML =
+        "Negative Numbers: " + negative.join(", ") +
+        "<br>Positive Numbers: " + positive.join(", ")+
+        "<br>"+
+        "New LIST:" + negative.concat(positive).join(",");
+}
+</script></body>
+</html>

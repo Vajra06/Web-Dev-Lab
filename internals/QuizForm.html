@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><title>Quiz</title></head>
+<body>
+<h2>Simple Quiz</h2>
+<form id="quiz">
+1. What is the capital of India?<br>
+<input type="radio" name="q1" value="Delhi"> Delhi
+<input type="radio" name="q1" value="Mumbai"> Mumbai
+<br><br>
+2. Which language is used for web pages?<br>
+<input type="radio" name="q2" value="Python"> Python
+<input type="radio" name="q2" value="HTML"> HTML
+<br><br>
+<input type="button" value="Submit" onclick="check()">
+</form>
+<h3 id="result"></h3>
+<script>
+function check()
+{
+    let score = 0;
+    if(document.querySelector('input[name="q1"]:checked')?.value == "Delhi")
+        score++;
+    if(document.querySelector('input[name="q2"]:checked')?.value == "HTML")
+        score++;
+   
+    document.getElementById("result").innerHTML =
+        "Your Score is: " + score + " / 2";
+}
+</script>
+</body></html>

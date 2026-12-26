@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Academic Information</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+            background-color: #f0f4f8;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: lightblue;
+            padding: 20px;
+            border: 2px solid navy;
+            margin-bottom: 20px;
+        }
+
+        header img {
+            width: 90px;
+            height: 90px;
+        }
+
+        .class-info {
+            text-align: center;
+            background-color: white;
+            padding: 15px;
+            margin: 20px 0;
+            border: 2px solid navy;
+        }
+
+        h2 {
+            color: navy;
+        }
+
+        /* Theory Subjects - Grid */
+        .theory {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .theory div {
+            background-color: lightyellow;
+            border: 1px solid orange;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Lab Subjects - Flexbox */
+        .lab {
+            display: flex;
+            justify-content: space-evenly;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lab div {
+            flex: 1;
+            background-color: lightgreen;
+            border: 1px solid green;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div>
+            <h1>Mar Athanasius College of Engineering</h1>
+            <h3>Department of Computer Applications</h3>
+        </div>
+
+        <img src="emblem.png" alt="College Emblem">
+    </header>
+
+    <div class="class-info">
+        <h2>Class: MCA - S1</h2>
+        <p>Batch: 2026 - 2028</p>
+    </div>
+
+    <h2>Theory Subjects</h2>
+
+    <div class="theory">
+        <div>Advanced Data Structures</div>
+        <div>Advanced Software Engineering</div>
+        <div>Digital Fundamentals and Computer Architecture</div>
+        <div>Mathematics and Statistics</div>
+    </div>
+
+    <h2>Lab Subjects</h2>
+
+    <div class="lab">
+        <div>Programming Lab</div>
+        <div>Data Structures Lab</div>
+        <div>Web Programming Lab</div>
+    </div>
+
+</body>
+</html>

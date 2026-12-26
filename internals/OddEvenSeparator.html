@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Odd Even Numbers</title>
+
+    <style>
+        .box {
+            border: 2px solid blue;
+            padding: 20px;
+            width: 350px;
+            background-color: lightblue;
+            border-radius: 10px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2><center>Odd and Even Numbers</center></h2>
+
+<div class="box">
+
+    Enter numbers:
+    <input type="text" id="numbers" placeholder="10, 7, 4, 9, 2">
+
+    <br><br>
+
+    <button onclick="calculate()">Submit</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function calculate()
+{
+    var arr = document.getElementById("numbers").value.split(",").map(Number);
+    var n = arr.length;
+    var even = [];
+    var odd = [];
+    var evenSum = 0;
+    var oddSum = 0;
+    for(var i = 0; i < n; i++)
+    {
+        if(arr[i] % 2 == 0)
+        {
+            even.push(arr[i]);
+        }
+        else
+        {
+            odd.push(arr[i]);
+        }
+    }
+    for(var i = 0; i < even.length; i++)
+    {
+        evenSum = evenSum + even[i];
+    }
+
+    for(var i = 0; i < odd.length; i++)
+    {
+        oddSum = oddSum + odd[i];
+    }
+    document.getElementById("result").innerHTML =
+        "<h3>Results</h3>" +
+
+        "<b>Even Numbers:</b> " + even.join(" ") +
+        "<br><br><b>Odd Numbers:</b> " + odd.join(" ") +
+        "<br><br><b>Sum of Even Numbers:</b> " + evenSum +
+        "<br><br><b>Sum of Odd Numbers:</b> " + oddSum +
+        "<br><br><b>Count of Even Numbers:</b> " + even.length +
+        "<br><br><b>Count of Odd Numbers:</b> " + odd.length;
+}
+
+</script>
+
+</body>
+</html>

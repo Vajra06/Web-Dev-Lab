@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Info - MCA | MACE</title>
+    <style>
+        /* CSS Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #fafbfc;
+            color: #24292e;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* Header Styles with Box Model & Emblem on the right */
+        .header {
+            background-color: #1f2937;
+            color: #ffffff;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #3b82f6;
+        }
+
+        .header-left h1 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header-left h2 {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #93c5fd;
+            margin-bottom: 12px;
+        }
+
+        .meta-badges {
+            display: flex;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* College Emblem Box */
+        .emblem-box {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.75rem;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+        }
+
+        /* Main Content Padding */
+        .content {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        /* Theory Subjects: CSS Grid Layout */
+        .theory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .subject-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 16px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            border-color: #cbd5e1;
+        }
+
+        .subject-code {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .subject-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Lab Subjects: Flexbox Layout with equal spacing */
+        .lab-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .lab-card {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 6px;
+            padding: 16px;
+            flex: 1 1 210px;
+            box-sizing: border-box;
+        }
+
+        .lab-code {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #16a34a;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .lab-name {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #14532d;
+        }
+
+        /* Footer styling */
+        .footer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .emblem-box {
+                align-self: flex-end;
+                margin-top: -50px;
+            }
+            .meta-badges {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header with College Name, Dept, Class, Batch & Emblem -->
+        <header class="header">
+            <div class="header-left">
+                <h1>M A College of Engineering (MACE)</h1>
+                <h2>Department of Computer Applications</h2>
+                <div class="meta-badges">
+                    <span class="badge">Class: MCA</span>
+                    <span class="badge">Batch: 2026 - 2028</span>
+                </div>
+            </div>
+            <!-- College Emblem on Right -->
+            <div class="emblem-box">
+                <span>MACE</span>
+                <span style="font-size: 0.6rem; opacity: 0.8;">MCA</span>
+            </div>
+        </header>
+
+        <!-- Main Content Section -->
+        <div class="content">
+            
+            <!-- Theory Subjects (Grid Layout) -->
+            <h3 class="section-title">Theory Subjects (CSS Grid Layout)</h3>
+            <div class="theory-grid">
+                <div class="subject-card">
+                    <span class="subject-code">MCA-301</span>
+                    <div class="subject-name">Advanced Data Structures</div>
+                </div>
+                <div class="subject-card">
+                    <span class="subject-code">MCA-302</span>
+                    <div class="subject-name">Advanced Software Engineering</div>
+                </div>
+                <div class="subject-card">
+                    <span class="subject-code">MCA-303</span>
+                    <div class="subject-name">Digital Fundamentals and Computer Architecture</div>
+                </div>
+                <div class="subject-card">
+                    <span class="subject-code">MCA-305</span>
+                    <div class="subject-name">Mathematics and Statistics</div>
+                </div>
+            </div>
+
+            <!-- Lab Subjects (Flexbox Layout) -->
+            <h3 class="section-title">Lab Subjects (Flexbox Layout)</h3>
+            <div class="lab-flex">
+                <div class="lab-card">
+                    <span class="lab-code">LAB-301</span>
+                    <div class="lab-name">Data Structures Lab</div>
+                </div>
+                <div class="lab-card">
+                    <span class="lab-code">LAB-302</span>
+                    <div class="lab-name">Web Dev Lab</div>
+                </div>
+                <div class="lab-card">
+                    <span class="lab-code">LAB-303</span>
+                    <div class="lab-name">Python Programming Lab</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            M A College of Engineering, Kothamangalam &bull; MCA Academic Portal
+        </footer>
+    </div>
+
+</body>
+</html>

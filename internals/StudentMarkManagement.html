@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+<h1>Student Marks Management</h1>
+<script>
+let students = [];
+// Accept details of 5 students
+for (let i = 0; i < 5; i++) {
+    let name = prompt("Enter student name:");
+    let m1 = Number(prompt("Enter Subject 1 marks:"));
+    let m2 = Number(prompt("Enter Subject 2 marks:"));
+    let m3 = Number(prompt("Enter Subject 3 marks:"));
+
+    let total = m1 + m2 + m3;
+    let avg = total / 3;
+    // Creating student object
+    let student = {
+        name: name,
+        sub1: m1,
+        sub2: m2,
+        sub3: m3,
+        total: total,
+        average: avg
+    };
+    students.push(student);
+}
+// Find highest and lowest total
+let highest = students[0];
+let lowest = students[0];
+
+for (let i = 1; i < 5; i++) {
+    if (students[i].total > highest.total) {
+        highest = students[i];
+    }
+    if (students[i].total < lowest.total) {
+        lowest = students[i];
+    }
+}
+// Display all student details
+document.write("<h2>Student Details</h2>");
+for (let i = 0; i < 5; i++) {
+    document.write("<br>Name: " + students[i].name);
+    document.write("<br>Subject 1: " + students[i].sub1);
+    document.write("<br>Subject 2: " + students[i].sub2);
+    document.write("<br>Subject 3: " + students[i].sub3);
+    document.write("<br>Total: " + students[i].total);
+    document.write("<br>Average: " + students[i].average.toFixed(2));
+    document.write("<br>--------------------");
+}
+// Display highest and lowest rank
+document.write("<h2>Highest Rank</h2>");
+document.write(highest.name + " - " + highest.total);
+document.write("<h2>Lowest Rank</h2>");
+document.write(lowest.name + " - " + lowest.total);
+// Find highest and lowest marks in each subject
+let max1 = students[0].sub1, min1 = students[0].sub1;
+let max2 = students[0].sub2, min2 = students[0].sub2;
+let max3 = students[0].sub3, min3 = students[0].sub3;
+
+for (let i = 1; i < 5; i++) {
+    if (students[i].sub1 > max1) max1 = students[i].sub1;
+    if (students[i].sub1 < min1) min1 = students[i].sub1;
+    if (students[i].sub2 > max2) max2 = students[i].sub2;
+    if (students[i].sub2 < min2) min2 = students[i].sub2;
+    if (students[i].sub3 > max3) max3 = students[i].sub3;
+    if (students[i].sub3 < min3) min3 = students[i].sub3;
+}
+// Display subject-wise highest and lowest marks
+document.write("<h2>Subject-wise Highest and Lowest</h2>");
+// Subject 1
+document.write("<h3>Subject 1</h3>");
+for (let i = 0; i < 5; i++) {
+    if (students[i].sub1 == max1)
+        document.write("<br>Highest Marks: " + students[i].name);
+    if (students[i].sub1 == min1)
+        document.write("<br>Lowest Marks: " + students[i].name);
+}
+// Subject 2
+document.write("<h3>Subject 2</h3>");
+for (let i = 0; i < 5; i++) {
+    if (students[i].sub2 == max2)
+        document.write("<br>Highest Marks: " + students[i].name);
+    if (students[i].sub2 == min2)
+        document.write("<br>Lowest Marks: " + students[i].name);
+}
+// Subject 3
+document.write("<h3>Subject 3</h3>");
+for (let i = 0; i < 5; i++) {
+    if (students[i].sub3 == max3)
+        document.write("<br>Highest Marks: " + students[i].name);
+    if (students[i].sub3 == min3)
+        document.write("<br>Lowest Marks: " + students[i].name);
+}
+</script>
+</body>
+</html>
